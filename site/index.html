@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cardboardbox.io · Problems, unpacked</title>
+<meta name="description" content="cardboardbox.io is a small problem-solving company. We untangle systems, clear out busywork and build small, well-made software.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5EFE3,#181714);--ink:light-dark(#1F1D1A,#F5EFE3);--muted:light-dark(#5b544a,#bdb5a8);--kraft:#C8A27A;--deep:#8B6A47;--red:#E4572E;--card:light-dark(#fffaf0,#24221e);--line:light-dark(#dccfb9,#3c3832)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Stencil",Impact,sans-serif;line-height:1.05;margin:0;font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.draft{background:#1F1D1A;color:#F5EFE3;font:500 13px/1.4 "IBM Plex Mono",monospace;text-align:center;padding:8px 12px}
+nav{background:var(--kraft);color:#1F1D1A;border-bottom:3px solid #1F1D1A}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 28px/1 "Big Shoulders Stencil",sans-serif}
+.brand svg{width:58px}
+.brand span{color:#b33d1b}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;font-weight:600;border-radius:4px}
+nav ul a:hover,nav ul a:focus-visible{background:#1F1D1A;color:#F5EFE3;outline:none}
+.hero{background:var(--kraft);color:#1F1D1A;padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(42px,6.2vw,72px)}
+.hero p{font-size:19px;max-width:32em;margin:18px 0 26px}
+.btn{display:inline-block;background:#1F1D1A;color:#F5EFE3;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:4px;box-shadow:4px 4px 0 var(--red)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--red)}
+.board{background:#1F1D1A;border:3px solid #1F1D1A;border-radius:10px;padding:18px;box-shadow:10px 10px 0 #8B6A47}
+.row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.row:last-child{margin-bottom:0}
+.t{position:relative;aspect-ratio:3/4;background:#2c2a26;border-radius:4px;display:flex;align-items:center;justify-content:center;font:600 clamp(18px,3.6vw,40px)/1 "IBM Plex Mono",monospace;color:#F5EFE3;overflow:hidden}
+.t::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#151412}
+.t.s{color:#1F1D1A}
+.board small{display:block;margin-top:12px;color:#C8A27A;font:500 13px/1.3 "IBM Plex Mono",monospace}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(36px,4.6vw,52px);margin-bottom:10px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 32px;font-size:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+.svc{background:var(--card);border:2px solid var(--line);padding:26px;border-radius:6px}
+.svc h3{font-size:32px;margin:12px 0 8px}
+.svc svg{width:46px;height:46px}
+.svc ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;counter-reset:s;border:2px solid var(--ink)}
+.step{padding:24px;border-right:2px solid var(--ink)}
+.step:last-child{border-right:0}
+.step b{display:block;font:800 26px/1.1 "Big Shoulders Stencil",sans-serif;margin-bottom:6px}
+.step b::before{counter-increment:s;content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-right:10px;background:var(--red);color:#fff;border-radius:50%;font:600 16px/1 "IBM Plex Mono",monospace;vertical-align:3px}
+@media(max-width:980px){.step{border-right:0;border-bottom:2px solid var(--ink)}.step:last-child{border-bottom:0}}
+.work{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:32px}
+.work h3{font-size:44px}
+.tag{display:inline-block;font:600 13px/1 "IBM Plex Mono",monospace;background:var(--red);color:#fff;padding:6px 10px;border-radius:3px;margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin:22px 0}
+.facts div{border-left:4px solid var(--kraft);padding-left:12px;font-size:15px}
+.facts b{display:block;font-size:18px}
+.tv svg{width:100%;height:auto}
+.contact{background:#1F1D1A;color:#F5EFE3;border-bottom:0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact .lead{color:#cfc6b8}
+.mail{font:800 clamp(30px,4.4vw,50px)/1.1 "Big Shoulders Stencil",sans-serif;color:var(--kraft);word-break:break-word}
+.contact ul{margin:0;padding-left:20px;color:#cfc6b8}
+footer{background:#1F1D1A;color:#a69d8f;font-size:14px;padding:0 0 32px}
+footer .wrap{border-top:1px solid #3c3832;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hero .wrap,.work,.contact .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+ <div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 200 140" role="img" aria-hidden="true"><g stroke="#1F1D1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><polygon points="80,50 100,35 124,26 104,41" fill="#D9B88F"/><polygon points="10,50 80,50 100,35 30,35" fill="#D9B88F"/><polygon points="10,50 80,50 80,120 10,120" fill="#C8A27A"/><polygon points="80,50 100,35 100,105 80,120" fill="#5E4630"/><polygon points="80,120 100,105 128,112 108,127" fill="#A9845C"/><path d="M104 78 C124 70 136 56 150 52 M136 40 C150 30 160 26 170 24" fill="none" stroke-dasharray="3 6" stroke-width="2"/><g transform="translate(112,74) rotate(-12)"><path d="M0 0 L26 9 L0 18 L7 9 Z" fill="#F5EFE3"/><path d="M7 9 L26 9" fill="none" stroke-width="2"/></g><g transform="translate(146,44) rotate(-28) scale(.85)"><path d="M0 0 L26 9 L0 18 L7 9 Z" fill="#E4572E"/><path d="M7 9 L26 9" fill="none" stroke-width="2"/></g><g transform="translate(170,22) rotate(-40) scale(.7)"><path d="M0 0 L26 9 L0 18 L7 9 Z" fill="#F5EFE3"/><path d="M7 9 L26 9" fill="none" stroke-width="2"/></g></g></svg>cardboardbox<span>.io</span></a>
+  <ul><li><a href="#what">What we do</a></li><li><a href="#how">How we work</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul>
+ </div>
+</nav>
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Hand us your messiest problem. We'll unpack it.</h1>
+   <p>cardboardbox.io is a small problem-solving company. We untangle the systems a business runs on, clear out the busywork, and build small, well-made software, with the patience of a kid who has a big empty box and a whole afternoon.</p>
+   <a class="btn" href="#contact">Bring us a problem</a>
+  </div>
+  <div class="board" aria-label="A split-flap board cycling through short phrases">
+   <div class="row" id="r0"></div>
+   <div class="row" id="r1"></div>
+   <small>Running on Clatterbox, our split-flap board</small>
+  </div>
+ </div>
+</header>
+<main>
+ <section id="what">
+  <div class="wrap">
+   <h2>What we do</h2>
+   <p class="lead">Three kinds of work, often in the same week. The common thread is a problem someone has been living with for too long.</p>
+   <div class="grid3" id="svc"></div>
+  </div>
+ </section>
+ <section id="how">
+  <div class="wrap">
+   <h2>How we work</h2>
+   <p class="lead">Every job starts the same way: take everything out of the box and lay it on the floor where we can see it.</p>
+   <div class="steps" id="steps"></div>
+  </div>
+ </section>
+ <section id="work">
+  <div class="wrap">
+   <h2>Work</h2>
+   <p class="lead">What's on the workbench right now.</p>
+   <article class="work">
+    <div>
+     <span class="tag">In progress</span>
+     <h3>Clatterbox</h3>
+     <p>Turn any TV into a retro split-flap board, the kind that used to clatter in train stations, without the four-figure hardware. Clatterbox began as a fork of FlipOff, an open-source web app, and is growing into a native Apple TV app with a small home server that runs on a Mac mini.</p>
+     <div class="facts">
+      <div><b>Apple TV</b>Native tvOS app with the real flap animation and sound</div>
+      <div><b>Home server</b>Runs on a Mac mini, written in Go</div>
+      <div><b>Text the board</b>New messages arrive from an iMessage</div>
+     </div>
+     <a class="btn" href="https://github.com/cardboardbox-io/clatterbox">See the code on GitHub</a>
+    </div>
+    <div class="tv" aria-hidden="true">
+     <svg viewBox="0 0 320 230"><rect x="10" y="10" width="300" height="180" rx="10" fill="#1F1D1A"/><rect x="24" y="24" width="272" height="152" rx="4" fill="#2c2a26"/><g font-family="IBM Plex Mono,monospace" font-weight="600" font-size="22" fill="#F5EFE3" text-anchor="middle" id="tvtiles"></g><rect x="130" y="190" width="60" height="14" fill="#8B6A47"/><rect x="95" y="204" width="130" height="10" rx="4" fill="#1F1D1A"/></svg>
+    </div>
+   </article>
+  </div>
+ </section>
+ <section id="contact" class="contact">
+  <div class="wrap">
+   <div>
+    <h2>Bring us a problem</h2>
+    <p class="lead">Tell us what's stuck, what you've tried and when it needs to be unstuck. We'll write back with how we'd unpack it.</p>
+    <div class="mail">hello@cardboardbox.io</div>
+   </div>
+   <ul>
+    <li>Systems that don't talk to each other</li>
+    <li>A process held together by spreadsheets and goodwill</li>
+    <li>An idea for a small, delightful piece of software</li>
+    <li>Something odd that doesn't fit any of these</li>
+   </ul>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap"><span>© 2026 cardboardbox.io</span><span>Problems, unpacked.</span></div></footer>
+<script>
+{
+const icon=(d)=>`<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
+const svc=[
+ {h:'Untangle',p:'The plumbing between systems: APIs, events and integrations that finally agree with each other.',l:['Integration and architecture reviews','API and event design','Retiring the scripts nobody owns'],i:'<path d="M6 14h12c8 0 8 20 16 20h8M6 34h12c8 0 8-20 16-20h8"/><circle cx="42" cy="14" r="3" fill="#E4572E" stroke="#E4572E"/>'},
+ {h:'Automate',p:'Get repetitive work off people\'s desks and get systems ready for AI to help.',l:['Workflow automation','AI agents that do one job well','Data that is clean enough to use'],i:'<rect x="8" y="10" width="32" height="26" rx="4"/><path d="M16 20h4M28 20h4M18 28c4 3 8 3 12 0"/><path d="M24 4v6" stroke="#E4572E"/>'},
+ {h:'Build',p:'Small, sturdy software that does one thing beautifully, from home-server services to apps on the TV.',l:['Rust and Go services','Apple TV and Mac apps','Prototypes you can hold'],i:'<path d="M8 20l16-8 16 8-16 8z"/><path d="M8 20v14l16 8 16-8V20"/><path d="M24 28v14"/><path d="M24 2v6" stroke="#E4572E"/>'}
+];
+document.getElementById('svc').innerHTML=svc.map(s=>`<div class="svc">${icon(s.i)}<h3>${s.h}</h3><p>${s.p}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const steps=[['Open the box','We listen first, and ask the questions people stopped asking.'],['Lay it all out','Map every piece, every system and every workaround in plain view.'],['Build the fort','Make a working version early, so you can poke it and push back.'],['Close the lid','Hand it over with notes a person can actually follow, or keep it running for you.']];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><b>${s[0]}</b>${s[1]}</div>`).join('');
+const tv='DEPARTS 0915 ON TIME'.split(''),g=document.getElementById('tvtiles');
+let out='';for(let i=0;i<tv.length&&i<20;i++){const c=i%10,r=Math.floor(i/10),x=40+c*24,y=60+r*60;out+=`<rect x="${x}" y="${y}" width="20" height="34" rx="3" fill="#3a3732"/><text x="${x+10}" y="${y+25}">${tv[i]==' '?'':tv[i]}</text>`}
+out+='<rect x="40" y="168" width="0" height="0"/>';g.innerHTML=out;
+const N=9,msgs=[['PROBLEMS','UNPACKED'],['SYSTEMS','UNTANGLED'],['BUSYWORK','AUTOMATED'],['IDEAS','SHIPPED']];
+const cols=['#E4572E','#C8A27A','#8E9AA6','#F5EFE3','#8B6A47'],chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+const rows=[0,1].map(r=>{const el=document.getElementById('r'+r);el.innerHTML=Array.from({length:N},()=>'<div class="t"></div>').join('');return [...el.children]});
+const pad=s=>{const p=Math.floor((N-s.length)/2);return(' '.repeat(p)+s).padEnd(N,' ')};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let k=0;
+function show(m){m.forEach((txt,r)=>{const s=pad(txt);rows[r].forEach((t,i)=>{const want=s[i];if(t.dataset.c===want)return;t.dataset.c=want;
+ if(still){t.textContent=want;return}
+ let n=6+Math.floor(Math.random()*8);const tick=()=>{if(n--<=0){t.textContent=want;t.style.background='';t.classList.remove('s');return}
+ t.textContent=chars[Math.floor(Math.random()*chars.length)];t.style.background=cols[Math.floor(Math.random()*cols.length)];t.classList.add('s');setTimeout(tick,55)};
+ setTimeout(tick,i*40+r*120)})})}
+show(msgs[0]);setInterval(()=>{k=(k+1)%msgs.length;show(msgs[k])},4200);
+}
+</script>
+</body>
+</html>
